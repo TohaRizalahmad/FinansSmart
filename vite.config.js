@@ -1,8 +1,20 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vitejs.dev/config/
+// base "./" = path relatif, jadi build tetap jalan di GitHub Pages
+// (https://<user>.github.io/FinansSmart/) walaupun nama repo berubah.
 export default defineConfig({
   plugins: [react()],
-  base: '/dashboard.pengelola.keuangan/', // Ditambahkan agar bisa jalan di GitHub Pages
-})
+  base: "./",
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ["react", "react-dom"],
+          charts: ["recharts"],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 600,
+  },
+});

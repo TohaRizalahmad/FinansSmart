@@ -1,59 +1,58 @@
 # FinansSmart
 
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![Recharts](https://img.shields.io/badge/Recharts-222222?style=for-the-badge&logo=recharts&logoColor=white)](https://recharts.org/)
+Aplikasi pengelola keuangan pribadi berbasis web — catat transaksi, atur anggaran, pantau tagihan rutin, dan capai target tabungan dalam satu dashboard modern.
 
-**FinansSmart** adalah aplikasi dashboard manajemen keuangan modern yang dirancang untuk membantu pengguna melacak pemasukan, pengeluaran, dan anggaran secara visual dan efisien. Dibangun dengan fokus pada pengalaman pengguna (UX) yang mulus dan desain yang premium.
+**Live demo:** https://toharizalahmad.github.io/FinansSmart/
 
-![Dashboard Mockup](file:///C:/Users/user/.gemini/antigravity/brain/83590324-7024-4aaf-ae61-858a464f7814/finanssmart_dashboard_mockup_1775990437327.png)
+## ✨ Fitur
 
-## ✨ Fitur Utama
+- **Dashboard** — total saldo semua akun, ringkasan bulanan + tren vs bulan lalu, rasio tabungan, grafik arus kas 6 bulan, pengeluaran per kategori, transaksi terbaru, tagihan mendatang, progres target.
+- **Transaksi** — pemasukan, pengeluaran & **transfer antar akun**; cari, filter (periode, tipe, kategori, akun), urutkan, dikelompokkan per hari, **ekspor CSV**.
+- **Akun & Dompet** — banyak akun (tunai, bank, e-wallet, dll.) dengan saldo otomatis dan riwayat per akun.
+- **Anggaran** — batas bulanan per kategori, progres & peringatan (80% / terlampaui), saran batas harian.
+- **Target Tabungan** — progres melingkar, tambah/tarik dana, saran nabung per bulan sampai tenggat.
+- **Tagihan Rutin** — jadwal mingguan/bulanan/tahunan, catat sekali klik, lewati periode, notifikasi jatuh tempo.
+- **Laporan** — rentang waktu (1/3/6/12 bulan atau kustom), grafik pemasukan vs pengeluaran, rincian kategori, pengeluaran terbesar, **ekspor CSV & cetak**.
+- **Kategori kustom** dengan ikon & warna.
+- **Pengaturan** — profil, tema gelap/terang, **backup & restore JSON**, muat data contoh / kosongkan data, hapus akun.
+- Login/daftar lokal, **mode demo**, notifikasi, shortcut keyboard **`N`** untuk tambah transaksi, responsif penuh (desktop & HP).
 
--   **📊 Dashboard Komprehensif**: Ringkasan saldo, total pemasukan, dan pengeluaran bulan berjalan secara visual.
--   **📈 Visualisasi Data**: Tren arus kas 6 bulan terakhir menggunakan *Area Chart* dan pembagian kategori menggunakan *Pie Chart*.
--   **📑 Manajemen Transaksi**: Sistem CRUD (Create, Read, Update, Delete) transaksi yang lengkap dengan fitur pencarian dan filter kategori.
--   **🎯 Kontrol Anggaran (Budgeting)**: Tetapkan batas pengeluaran per kategori dan pantau progresnya secara real-time dengan pemberitahuan jika melebihi batas.
--   **📁 Kategori Kustom**: Kelola kategori transaksi Anda sendiri dengan ikon dan warna yang menarik.
--   **🌗 Dark/Light Mode**: Dukungan penuh untuk tema gelap dan terang demi kenyamanan mata pengguna.
--   **📱 Desain Responsif**: Antarmuka yang optimal baik untuk penggunaan di desktop maupun perangkat seluler (mobile-friendly).
--   **🔒 Sistem Autentikasi**: Halaman login dan registrasi terintegrasi (termasuk mode Demo).
+> Semua data disimpan di `localStorage` browser — tidak ada server. Gunakan fitur backup untuk memindahkan data.
 
-## 🚀 Teknologi yang Digunakan
+## 🚀 Teknologi
 
--   **Core**: [React.js](https://reactjs.org/) (Functional Components & Hooks)
--   **Build Tool**: [Vite](https://vitejs.dev/)
--   **Charting**: [Recharts](https://recharts.org/)
--   **Icons**: [Lucide React](https://lucide.dev/)
--   **Theming**: Vanilla CSS-in-JS (Dynamic Styling)
+React 18 · Vite 5 · Recharts · Lucide Icons · CSS murni (variabel tema)
 
-## 🛠️ Cara Menjalankan Project
+## 🛠️ Menjalankan secara lokal
 
-### Prasyarat
-- [Node.js](https://nodejs.org/) (Versi terbaru direkomendasikan)
-- npm atau yarn
+Butuh [Node.js](https://nodejs.org/) 18+.
 
-### Instalasi
-1. Clone repository atau unduh file project.
-2. Buka terminal di direktori proyek.
-3. Instal dependensi:
-   ```bash
-   npm install
-   ```
-
-### Jalankan Development Server
 ```bash
-npm run dev
-```
-Aplikasi akan tersedia di `http://localhost:5173`.
-
-### Build untuk Produksi
-```bash
-npm run build
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # hasil di folder dist/
 ```
 
-## 📝 Catatan Pengembangan
-Project ini dikembangkan dengan pendekatan *mobile-first* dan menggunakan state management internal React yang efisien untuk performa yang optimal.
+## 📁 Struktur
 
----
-Dikembangkan dengan ❤️ untuk membantu mengelola keuangan yang lebih baik.
+```
+index.html
+src/
+  main.jsx, App.jsx, styles.css
+  components/   (ui, forms, TxRow)
+  views/        (Dashboard, Transactions, Accounts, Budgets, Goals, Recurring, Reports, Categories, Settings, AuthPage)
+  lib/          (utils, finance, storage, seed, actions)
+.github/workflows/deploy.yml   → build & deploy otomatis ke GitHub Pages
+```
+
+## 🔄 Update ke GitHub
+
+Cukup:
+
+```bash
+git add .
+git commit -m "pesan perubahan"
+git push
+```
+
+Setiap push ke `main` otomatis di-build dan di-deploy ke GitHub Pages oleh GitHub Actions (tab **Actions** di repo untuk melihat statusnya).

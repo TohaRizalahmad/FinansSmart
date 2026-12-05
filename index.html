@@ -1,15 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinansSmart Preview</title>
-    <style>
-      body { margin: 0; padding: 0; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="FinansSmart — aplikasi pengelola keuangan pribadi: catat transaksi, atur anggaran, dan capai target tabungan." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>FinansSmart — Pengelola Keuangan Pribadi</title>
+    <script>
+      // Terapkan tema sebelum render agar tidak berkedip
+      try {
+        var t = JSON.parse(localStorage.getItem("fs_theme"));
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/main.jsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
