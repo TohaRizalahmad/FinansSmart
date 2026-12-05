@@ -1,53 +1,79 @@
 # FinansSmart
 
-Aplikasi pengelola keuangan pribadi berbasis web — catat transaksi, atur anggaran, pantau tagihan rutin, dan capai target tabungan dalam satu dashboard modern.
+Aplikasi web pengelola keuangan pribadi milik **Toha Rizal Ahmad**: catat pemasukan dan pengeluaran, atur anggaran, pantau tagihan rutin, dan capai target tabungan dalam satu dashboard.
 
-**Live demo:** https://toharizalahmad.github.io/FinansSmart/
+🔗 **Live:** [toharizalahmad.github.io/FinansSmart](https://toharizalahmad.github.io/FinansSmart/)
+
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-22B5BF?logo=chartdotjs&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222?logo=github)
+
+---
 
 ## ✨ Fitur
 
-- **Dashboard** — total saldo semua akun, ringkasan bulanan + tren vs bulan lalu, rasio tabungan, grafik arus kas 6 bulan, pengeluaran per kategori, transaksi terbaru, tagihan mendatang, progres target.
-- **Transaksi** — pemasukan, pengeluaran & **transfer antar akun**; cari, filter (periode, tipe, kategori, akun), urutkan, dikelompokkan per hari, **ekspor CSV**.
-- **Akun & Dompet** — banyak akun (tunai, bank, e-wallet, dll.) dengan saldo otomatis dan riwayat per akun.
-- **Anggaran** — batas bulanan per kategori, progres & peringatan (80% / terlampaui), saran batas harian.
-- **Target Tabungan** — progres melingkar, tambah/tarik dana, saran nabung per bulan sampai tenggat.
-- **Tagihan Rutin** — jadwal mingguan/bulanan/tahunan, catat sekali klik, lewati periode, notifikasi jatuh tempo.
-- **Laporan** — rentang waktu (1/3/6/12 bulan atau kustom), grafik pemasukan vs pengeluaran, rincian kategori, pengeluaran terbesar, **ekspor CSV & cetak**.
-- **Kategori kustom** dengan ikon & warna.
-- **Pengaturan** — profil, tema gelap/terang, **backup & restore JSON**, muat data contoh / kosongkan data, hapus akun.
-- Login/daftar lokal, **mode demo**, notifikasi, shortcut keyboard **`N`** untuk tambah transaksi, responsif penuh (desktop & HP).
+- **Multi-akun**: tunai, rekening bank, e-wallet, dan lainnya, dengan saldo yang dihitung otomatis.
+- **Transaksi lengkap**: pemasukan, pengeluaran, dan transfer antar akun; bisa dicari, difilter, diurutkan, dan diekspor ke CSV.
+- **Anggaran bulanan**: batas per kategori dengan peringatan saat mencapai 80% dan saat terlampaui.
+- **Target tabungan**: progres per target, tambah/tarik dana, dan saran nabung per bulan sampai tenggat.
+- **Tagihan rutin**: jadwal mingguan, bulanan, atau tahunan yang bisa dicatat sekali klik.
+- **Laporan**: grafik pemasukan vs pengeluaran, rincian per kategori, ekspor CSV, dan cetak.
+- **Backup & pulihkan**: seluruh data bisa diunduh dan dipulihkan lewat file JSON.
+- **Tema gelap & terang**: pilihan tema disimpan di `localStorage`.
+- **Mode demo**: coba aplikasi dengan data contoh 6 bulan tanpa perlu mendaftar.
+- **Responsif**: nyaman dibuka di desktop maupun ponsel.
 
-> Semua data disimpan di `localStorage` browser — tidak ada server. Gunakan fitur backup untuk memindahkan data.
+## 🗂️ Isi Halaman
 
-## 🚀 Teknologi
+| Halaman | Isi |
+| --- | --- |
+| **Masuk / Daftar** | Login, pendaftaran akun lokal, dan tombol mode demo |
+| **Dashboard** | Total saldo, ringkasan bulan berjalan, grafik arus kas 6 bulan, pengeluaran per kategori, transaksi terbaru, tagihan mendatang |
+| **Transaksi** | Daftar transaksi per hari dengan pencarian, filter, dan ekspor CSV |
+| **Akun & Dompet** | Kartu saldo tiap akun dan riwayat transaksinya |
+| **Anggaran** | Batas pengeluaran per kategori dan sisa anggaran per hari |
+| **Target Tabungan** | Progres tiap target dan pengelolaan dana |
+| **Tagihan Rutin** | Jadwal transaksi berulang beserta jatuh temponya |
+| **Laporan** | Analisis per periode (1, 3, 6, 12 bulan, atau kustom) |
+| **Kategori** | Kategori pemasukan & pengeluaran dengan ikon dan warna sendiri |
+| **Pengaturan** | Profil, tema, backup/pulihkan data, dan hapus akun |
 
-React 18 · Vite 5 · Recharts · Lucide Icons · CSS murni (variabel tema)
+> Semua data disimpan di `localStorage` browser, tanpa server. Gunakan fitur backup untuk memindahkan data ke perangkat lain.
 
-## 🛠️ Menjalankan secara lokal
+## 📁 Struktur Folder
 
-Butuh [Node.js](https://nodejs.org/) 18+.
+```
+FinansSmart/
+├── index.html
+├── public/              # Favicon
+├── src/
+│   ├── main.jsx         # Titik masuk aplikasi
+│   ├── App.jsx          # Layout, navigasi, dan state utama
+│   ├── styles.css       # Seluruh tampilan & tema
+│   ├── components/      # Komponen UI, form, dan baris transaksi
+│   ├── views/           # Halaman: Dashboard, Transaksi, Anggaran, dll.
+│   └── lib/             # Format angka/tanggal, perhitungan, penyimpanan, data contoh
+├── .github/workflows/   # Build & deploy otomatis ke GitHub Pages
+└── README.md
+```
+
+## 🛠️ Menjalankan Secara Lokal
+
+Butuh [Node.js](https://nodejs.org/) versi 18 ke atas.
 
 ```bash
+git clone https://github.com/TohaRizalahmad/FinansSmart.git
+cd FinansSmart
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # hasil di folder dist/
+npm run dev
 ```
 
-## 📁 Struktur
+kemudian buka `http://localhost:5173`. Untuk membuat versi produksi, jalankan `npm run build` (hasilnya ada di folder `dist/`).
 
-```
-index.html
-src/
-  main.jsx, App.jsx, styles.css
-  components/   (ui, forms, TxRow)
-  views/        (Dashboard, Transactions, Accounts, Budgets, Goals, Recurring, Reports, Categories, Settings, AuthPage)
-  lib/          (utils, finance, storage, seed, actions)
-.github/workflows/deploy.yml   → build & deploy otomatis ke GitHub Pages
-```
+## 🌐 Deploy
 
-## 🔄 Update ke GitHub
-
-Cukup:
+Website ini di-hosting dengan **GitHub Pages** lewat GitHub Actions. Setiap push ke `main` otomatis di-build dan memperbarui versi live:
 
 ```bash
 git add .
@@ -55,4 +81,14 @@ git commit -m "pesan perubahan"
 git push
 ```
 
-Setiap push ke `main` otomatis di-build dan di-deploy ke GitHub Pages oleh GitHub Actions (tab **Actions** di repo untuk melihat statusnya).
+Status deploy bisa dilihat di tab **Actions** pada repositori.
+
+## 📬 Kontak
+
+- Instagram: [@toha.rizalahmad_](https://www.instagram.com/toha.rizalahmad_)
+- Threads: [@toha.rizalahmad_](https://www.threads.com/@toha.rizalahmad_)
+- TikTok: [@toha.rizalahmad_](https://tiktok.com/@toha.rizalahmad_)
+
+---
+
+© Toha Rizal Ahmad. Hak cipta dilindungi.
